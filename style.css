@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Default light blue & nature vibe colors */
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  background-size: cover;
+  transition: background 1s ease-in-out, color 1s ease-in-out;
+  color: #fff;
+}
+
+/* Weather-specific Dynamic Backgrounds */
+body.sunny {
+  background: linear-gradient(135deg, #2193b0, #6dd5ed);
+}
+
+body.cloudy {
+  background: linear-gradient(135deg, #bdc3c7, #2c3e50);
+}
+
+body.rainy {
+  background: linear-gradient(135deg, #2b5876, #4e4376);
+}
+
+body.snowy {
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  color: #333;
+}
+
+body.thunderstorm {
+  background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+.weather-container {
+  /* Glassmorphism effect */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); scale: 0.95; }
+  to { opacity: 1; transform: translateY(0); scale: 1; }
+}
+
+.weather-container h1 {
+  margin-bottom: 25px;
+  font-weight: 600;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.search-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.search input {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.3);
+  color: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+body.snowy .search input {
+  background: rgba(255, 255, 255, 0.6);
+  color: #333;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+body.snowy .search input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.search input:focus {
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+.search button {
+  flex: 1;
+  padding: 14px 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+body.snowy .search button {
+  background: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+body.snowy .search button:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.search button:hover {
+  background: rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.search button:active {
+  transform: translateY(0);
+}
+
+.hidden {
+  display: none !important;
+  opacity: 0;
+}
+
+#weather {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#weather h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+#weather p {
+  margin: 12px 0;
+  font-size: 18px;
+  background: rgba(255,255,255,0.15);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+body.snowy #weather p {
+  background: rgba(255,255,255,0.4);
+}
